@@ -8,46 +8,17 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.ModalBottomSheetValue
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AudioFile
-import androidx.compose.material.icons.outlined.Cancel
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.DoneAll
-import androidx.compose.material.icons.outlined.DownloadDone
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.HighQuality
-import androidx.compose.material.icons.outlined.NewLabel
-import androidx.compose.material.icons.outlined.Sync
-import androidx.compose.material.icons.outlined.VideoFile
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -60,56 +31,19 @@ import com.junkfood.seal.R
 import com.junkfood.seal.ui.common.booleanState
 import com.junkfood.seal.ui.common.intState
 import com.junkfood.seal.ui.common.motion.materialSharedAxisYIn
-import com.junkfood.seal.ui.component.ButtonChip
-import com.junkfood.seal.ui.component.DismissButton
-import com.junkfood.seal.ui.component.DrawerSheetSubtitle
-import com.junkfood.seal.ui.component.FilledButtonWithIcon
-import com.junkfood.seal.ui.component.OutlinedButtonWithIcon
-import com.junkfood.seal.ui.component.SealModalBottomSheet
-import com.junkfood.seal.ui.component.SealModalBottomSheetM2
-import com.junkfood.seal.ui.component.SegmentedButtonValues
-import com.junkfood.seal.ui.component.SingleChoiceChip
-import com.junkfood.seal.ui.component.SingleChoiceSegmentedButton
-import com.junkfood.seal.ui.component.VideoFilterChip
-import com.junkfood.seal.ui.page.command.TemplatePickerDialog
+import com.junkfood.seal.ui.component.*
 import com.junkfood.seal.ui.page.settings.command.CommandTemplateDialog
-import com.junkfood.seal.ui.page.settings.format.AudioConversionQuickSettingsDialog
-import com.junkfood.seal.ui.page.settings.format.AudioQuickSettingsDialog
-import com.junkfood.seal.ui.page.settings.format.FormatSortingDialog
-import com.junkfood.seal.ui.page.settings.format.VideoFormatDialog
-import com.junkfood.seal.ui.page.settings.format.VideoQualityDialog
+import com.junkfood.seal.ui.page.settings.format.*
 import com.junkfood.seal.ui.page.settings.network.CookiesQuickSettingsDialog
-import com.junkfood.seal.util.AUDIO_CONVERSION_FORMAT
-import com.junkfood.seal.util.AUDIO_CONVERT
-import com.junkfood.seal.util.CONVERT_M4A
-import com.junkfood.seal.util.CONVERT_MP3
-import com.junkfood.seal.util.COOKIES
-import com.junkfood.seal.util.CUSTOM_COMMAND
-import com.junkfood.seal.util.DOWNLOAD_TYPE_INITIALIZATION
-import com.junkfood.seal.util.DatabaseUtil
-import com.junkfood.seal.util.DownloadUtil
+import com.junkfood.seal.util.*
 import com.junkfood.seal.util.DownloadUtil.toFormatSorter
-import com.junkfood.seal.util.EXTRACT_AUDIO
-import com.junkfood.seal.util.FORMAT_SELECTION
-import com.junkfood.seal.util.FORMAT_SORTING
-import com.junkfood.seal.util.FileUtil
 import com.junkfood.seal.util.FileUtil.getCookiesFile
-import com.junkfood.seal.util.PLAYLIST
-import com.junkfood.seal.util.PreferenceStrings
-import com.junkfood.seal.util.PreferenceUtil
 import com.junkfood.seal.util.PreferenceUtil.getBoolean
 import com.junkfood.seal.util.PreferenceUtil.getInt
 import com.junkfood.seal.util.PreferenceUtil.getString
 import com.junkfood.seal.util.PreferenceUtil.updateBoolean
 import com.junkfood.seal.util.PreferenceUtil.updateInt
 import com.junkfood.seal.util.PreferenceUtil.updateString
-import com.junkfood.seal.util.SORTING_FIELDS
-import com.junkfood.seal.util.SUBTITLE
-import com.junkfood.seal.util.TEMPLATE_ID
-import com.junkfood.seal.util.THUMBNAIL
-import com.junkfood.seal.util.USE_PREVIOUS_SELECTION
-import com.junkfood.seal.util.VIDEO_FORMAT
-import com.junkfood.seal.util.VIDEO_QUALITY
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -120,7 +54,7 @@ private enum class DownloadType {
 }
 
 @OptIn(
-    ExperimentalMaterial3Api::class,
+    ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class,
 )
 @Composable
 fun DownloadSettingDialog(
@@ -171,7 +105,6 @@ fun DownloadSettingDialog(
 
     var sortingFields by remember(showFormatSortingDialog) { mutableStateOf(SORTING_FIELDS.getString()) }
 
-    var showTemplateSelectionDialog by remember { mutableStateOf(false) }
     var showTemplateCreatorDialog by remember { mutableStateOf(false) }
     var showTemplateEditorDialog by remember { mutableStateOf(false) }
 
@@ -181,7 +114,6 @@ fun DownloadSettingDialog(
 
     val template by remember(
         showTemplateCreatorDialog,
-        showTemplateSelectionDialog,
         showTemplateEditorDialog
     ) {
         mutableStateOf(PreferenceUtil.getTemplate())
@@ -294,33 +226,38 @@ fun DownloadSettingDialog(
             }) { type ->
                 when (type) {
                     DownloadType.Command -> {
-                        LazyRow(
+                        val templateList by PreferenceUtil.templateListStateFlow.collectAsStateWithLifecycle()
+                        var selectedId by TEMPLATE_ID.intState
+
+                        FlowRow (
                             modifier = Modifier,
                         ) {
-                            item {
+                            templateList.forEach { item ->
                                 ButtonChip(
-                                    icon = Icons.Outlined.Code,
-                                    label = template.name,
-                                    onClick = { showTemplateSelectionDialog = true }
+                                    modifier = Modifier.padding(horizontal = 4.dp),
+                                    onClick = {
+                                        selectedId = item.id
+                                        TEMPLATE_ID.updateInt(item.id)
+                                    },
+                                    label = item.name,
+                                    icon = if (selectedId == item.id) Icons.Outlined.Check else Icons.Outlined.Code,
                                 )
                             }
-                            item {
-                                ButtonChip(
-                                    icon = Icons.Outlined.NewLabel,
-                                    label = stringResource(id = R.string.new_template),
-                                    onClick = { showTemplateCreatorDialog = true }
-                                )
-                            }
-                            item {
-                                ButtonChip(
-                                    icon = Icons.Outlined.Edit,
-                                    label = stringResource(
-                                        id = R.string.edit_template,
-                                        template.name
-                                    ),
-                                    onClick = { showTemplateEditorDialog = true }
-                                )
-                            }
+
+                            ButtonChip(
+                                icon = Icons.Outlined.NewLabel,
+                                label = stringResource(id = R.string.new_template),
+                                onClick = { showTemplateCreatorDialog = true }
+                            )
+
+                            ButtonChip(
+                                icon = Icons.Outlined.Edit,
+                                label = stringResource(
+                                    id = R.string.edit_template,
+                                    template.name
+                                ),
+                                onClick = { showTemplateEditorDialog = true }
+                            )
                         }
                     }
 
@@ -606,9 +543,6 @@ fun DownloadSettingDialog(
     }
 
 
-    if (showTemplateSelectionDialog) {
-        TemplatePickerDialog { showTemplateSelectionDialog = false }
-    }
     if (showTemplateCreatorDialog) {
         CommandTemplateDialog(
             onDismissRequest = { showTemplateCreatorDialog = false },
