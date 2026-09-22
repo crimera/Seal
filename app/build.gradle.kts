@@ -79,7 +79,7 @@ android {
         }
     }
 
-    compileSdk = 34
+    compileSdk = 36
 
 
 

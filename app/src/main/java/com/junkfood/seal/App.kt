@@ -198,7 +198,7 @@ class App : Application() {
                 .append("Yt-dlp version: ${YT_DLP_VERSION.getString()}\n").toString()
         }
 
-        fun isFDroidBuild(): Boolean = packageInfo.versionName.contains("F-Droid")
+        fun isFDroidBuild(): Boolean = packageInfo.versionName.orEmpty().contains("F-Droid")
 
         @SuppressLint("StaticFieldLeak")
         lateinit var context: Context
