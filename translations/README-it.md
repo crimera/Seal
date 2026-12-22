@@ -85,12 +85,6 @@ Per la maggior parte dei dispositivi, é consigliato installare la versione **ar
 
 Entra nel nostro [Canale Telegram](https://t.me/seal_app) o nel nostro [spazio Matrix](https://matrix.to/#/#seal-space:matrix.org) per discussioni, annunci e molto altro!
 
-## 💖 Sponsor
-
-<p><!-- sponsors --><a href="https://github.com/Marco-9456"><img src="https://github.com/Marco-9456.png" width="60px" alt="mohammed_9456" /></a><a href="https://github.com/Jas0n2k"><img src="https://github.com/Jas0n2k.png" width="60px" alt="Jas0n2k" /></a><a href="https://github.com/4kaimar"><img src="https://github.com/4kaimar.png" width="60px" alt="" /></a><a href="https://github.com/gordongw"><img src="https://github.com/gordongw.png" width="60px" alt="Gordon" /></a><!-- sponsors --></p>
-
-
-Seal rimarra sempre gratis e open-source per tutti. Se ti piace, considera [diventare uno sponsor](https://github.com/sponsors/JunkFood02)!
 
 ## 🤝 Contribuire
 

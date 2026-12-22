@@ -83,9 +83,6 @@ height="70">](https://f-droid.org/packages/com.junkfood.seal/)
 
 私たちの [Telegram Channel](https://t.me/seal_app) もしくは [Matrix Space](https://matrix.to/#/#seal-space:matrix.org) で議論に参加したり、お知らせなどをご覧ください！
 
-## 💖 スポンサー
-
-Seal は誰にとっても常にフリーでオープンソースです。気に入っていただけたら[スポンサーになることもご検討ください](https://github.com/sponsors/JunkFood02)!
 
 ## 🤝 貢献
 

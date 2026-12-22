@@ -109,11 +109,6 @@ English
 
 चर्चा, घोषणाओं और रिलीज़ के लिए हमारे [Telegram Channel](https://t.me/seal_app) या [Matrix Space](https://matrix.to/#/#seal-space:matrix.org) से जुड़ें!
 
-## 💖 प्रायोजक
-
-<p><!-- sponsors --><a href="https://github.com/4kaimar"><img src="https://github.com/4kaimar.png" width="60px" alt="" /></a><a href="https://github.com/gordongw"><img src="https://github.com/gordongw.png" width="60px" alt="Gordon" /></a><a href="https://github.com/zuble"><img src="https://github.com/zuble.png" width="60px" alt="zuble" /></a><a href="https://github.com/Dannyordaniel"><img src="https://github.com/Dannyordaniel.png" width="60px" alt="Daniel " /></a><!-- sponsors --></p>
-
-Seal हमेशा के लिए मुफ्त और ओपन-सोर्स रहेगा। अगर आपको पसंद आए, तो कृपया [मुझे प्रायोजित करने](https://github.com/sponsors/JunkFood02) पर विचार करें!
 
 ## 🤝 योगदान
 

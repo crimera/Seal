@@ -88,12 +88,6 @@
 
 Придружите се нашем [Telegram каналу](https://t.me/seal_app) или [Matrix простору](https://matrix.to/#/#seal-space:matrix.org) за дискусију, најаве и издања. 
 
-## 💖 Спонзори 
-
-<p><!-- sponsors --><a href="https://github.com/4kaimar"><img src="https://github.com/4kaimar.png" width="60px" alt="" /></a><a href="https://github.com/Velioris"><img src="https://github.com/Velioris.png" width="60px" alt="" /></a><a href="https://github.com/Driverator"><img src="https://github.com/Driverator.png" width="60px" alt="" /></a><!-- sponsors --></p>
-
-
-Seal ће увек бити бесплатан и отвореног кода за све. Ако вам се свиђа, размислите о томе да ме [спонзоришете](https://github.com/sponsors/JunkFood02)! 
 
 ## 🤝 Допринос 
 

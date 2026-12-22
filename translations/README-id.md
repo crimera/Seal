@@ -84,12 +84,6 @@ Untuk sebagian besar perangkat, disarankan untuk menginstal versi **arm64-v8a** 
 
 Bergabunglah dengan [Telegram Channel](https://t.me/seal_app) atau [Matrix Space](https://matrix.to/#/#seal-space:matrix.org) untuk diskusi, pengumuman, dan rilis!
 
-## 💖 Sponsor
-
-<p><!-- sponsors --><a href="https://github.com/4kaimar"><img src="https://github.com/4kaimar.png" width="60px" alt="" /></a><a href="https://github.com/gordongw"><img src="https://github.com/gordongw.png" width="60px" alt="Gordon" /></a><a href="https://github.com/t1hta"><img src="https://github.com/t1hta.png" width="60px" alt="t1hta" /></a><a href="https://github.com/nameoneeman"><img src="https://github.com/nameoneeman.png" width="60px" alt="James" /></a><a href="https://github.com/iguanaguy44"><img src="https://github.com/iguanaguy44.png" width="60px" alt="" /></a><!-- sponsors --></p>
-
-
-Seal akan selalu gratis dan open source untuk semua orang. Jika Anda menyukainya, mohon pertimbangkan untuk [mensponsori saya](https://github.com/sponsors/JunkFood02)!
 
 ## 🤝 Berkontribusi
 

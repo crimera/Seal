@@ -106,12 +106,6 @@ Para a maioria dos dispositivos, é recomendado usar a versão **arm64-v8a** dos
 
 Entre no nosso [Canal do Telegram](https://t.me/seal_app) ou [Espaço no Matrix](https://matrix.to/#/#seal-space:matrix.org) para discuções, anúncios e versões novas!
 
-## 💖 Patrocinadores
-
-<p><!-- sponsors --><a href="https://github.com/4kaimar"><img src="https://github.com/4kaimar.png" width="60px" alt="" /></a><a href="https://github.com/zuble"><img src="https://github.com/zuble.png" width="60px" alt="zuble" /></a><a href="https://github.com/Dannyordaniel"><img src="https://github.com/Dannyordaniel.png" width="60px" alt="Daniel " /></a><a href="https://github.com/NRN83"><img src="https://github.com/NRN83.png" width="60px" alt="" /></a><!-- sponsors --></p>
-
-
-O seal vai ser sempre grátis e de código aberto pra todo mundo. Se você curte o app, considere [me patrocinar](https://github.com/sponsors/JunkFood02)!
 
 ## 🤝 Contribuir
 

@@ -86,12 +86,6 @@ Azərbaycanca
 
 Müzakirə, elanlar və buraxılışlar üçün [Telegram Kanalımıza](https://t.me/seal_app) və ya [Matrix Məkanımıza](https://matrix.to/#/#seal-space:matrix.org) qoşulun!
 
-## 💖 Himayədarlar
-
-<p><!-- sponsors --><a href="https://github.com/Marco-9456"><img src="https://github.com/Marco-9456.png" width="60px" alt="mohammed_9456" /></a><a href="https://github.com/Jas0n2k"><img src="https://github.com/Jas0n2k.png" width="60px" alt="Jas0n2k" /></a><a href="https://github.com/4kaimar"><img src="https://github.com/4kaimar.png" width="60px" alt="" /></a><a href="https://github.com/gordongw"><img src="https://github.com/gordongw.png" width="60px" alt="Gordon" /></a><!-- sponsors --></p>
-
-
-Seal həmişə, hər kəs üçün pulsuz və açıq mənbə olacaqdır.Əgər bunu bəyənirsinizsə, xahiş edirəm [mənə himayədarlıq etməyi](https://github.com/sponsors/JunkFood02) fikirləşin!
 
 ## 🤝 Töhfə
 
