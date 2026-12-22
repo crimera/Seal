@@ -158,6 +158,8 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
     }
 
     override fun enqueue(task: Task) {
+        val existingState = taskStateMap[task]?.downloadState
+        if (existingState is Running || existingState is FetchingInfo) return
         taskStateMap +=
             task to Task.State(Idle, null, Task.ViewState(url = task.url, title = task.url))
     }
@@ -381,9 +383,13 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
         when (val preState = downloadState) {
             is DownloadState.Restartable -> {
                 downloadState =
-                    when (preState.action) {
-                        Download -> ReadyWithInfo
-                        FetchInfo -> Idle
+                    if (type is TypeInfo.CustomCommand) {
+                        Idle
+                    } else {
+                        when (preState.action) {
+                            Download -> ReadyWithInfo
+                            FetchInfo -> Idle
+                        }
                     }
             }
             else -> {
