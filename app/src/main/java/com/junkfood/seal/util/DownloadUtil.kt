@@ -953,7 +953,7 @@ object DownloadUtil {
                     val response =
                         YoutubeDL.getInstance().execute(request = request, processId = taskId) {
                             progress,
-                            _,
+                            etaSeconds,
                             text ->
                             NotificationUtil.makeNotificationForCustomCommand(
                                 notificationId = notificationId,
@@ -962,6 +962,7 @@ object DownloadUtil {
                                 templateName = template.name,
                                 taskUrl = url,
                                 text = text,
+                                etaSeconds = etaSeconds,
                             )
                             Downloader.updateTaskOutput(
                                 template = template,

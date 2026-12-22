@@ -22,6 +22,7 @@ class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
 
         const val ACTION_CANCEL_TASK = 0
         const val ACTION_ERROR_REPORT = 1
+        const val ACTION_LIVE_UPDATE_DISMISSED = 2
 
         const val ACTION_KEY = PACKAGE_NAME_PREFIX + "action"
         const val TASK_ID_KEY = PACKAGE_NAME_PREFIX + "taskId"
@@ -45,6 +46,8 @@ class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
                 val errorReport = intent.getStringExtra(ERROR_REPORT_KEY)
                 if (!errorReport.isNullOrEmpty()) copyErrorReport(errorReport, notificationId)
             }
+
+            ACTION_LIVE_UPDATE_DISMISSED -> NotificationUtil.onLiveUpdateDismissed(notificationId)
         }
     }
 

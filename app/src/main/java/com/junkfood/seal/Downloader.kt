@@ -384,7 +384,7 @@ object Downloader {
                 playlistItem = playlistIndex,
                 downloadPreferences = preferences,
                 taskId = videoInfo.id + preferences.hashCode(),
-            ) { progress, _, line ->
+            ) { progress, etaSeconds, line ->
                 Log.d(TAG, line)
                 mutableTaskState.update { it.copy(progress = progress, progressText = line) }
                 NotificationUtil.notifyProgress(
@@ -393,6 +393,7 @@ object Downloader {
                     text = line,
                     title = videoInfo.title,
                     taskId = taskId,
+                    etaSeconds = etaSeconds,
                 )
             }
             .onFailure {

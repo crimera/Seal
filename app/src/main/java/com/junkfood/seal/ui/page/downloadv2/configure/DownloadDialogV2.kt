@@ -18,6 +18,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -40,6 +42,7 @@ import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.SettingsSuggest
 import androidx.compose.material.icons.filled.VideoFile
 import androidx.compose.material.icons.outlined.Cancel
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.Edit
@@ -92,6 +95,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.junkfood.seal.App
 import com.junkfood.seal.R
 import com.junkfood.seal.ui.common.HapticFeedback.longPressHapticFeedback
+import com.junkfood.seal.ui.common.intState
 import com.junkfood.seal.ui.common.motion.materialSharedAxisX
 import com.junkfood.seal.ui.component.ButtonChip
 import com.junkfood.seal.ui.component.DrawerSheetSubtitle
@@ -512,6 +516,7 @@ private fun ConfigurePagePreview() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ConfigurePage(
     modifier: Modifier = Modifier,
@@ -528,11 +533,12 @@ private fun ConfigurePage(
     var useFormatSelection by remember(config) { mutableStateOf(config.useFormatSelection) }
     val canProceed = selectedType in config.typeEntries
 
-    var showTemplateSelectionDialog by remember { mutableStateOf(false) }
     var showTemplateCreatorDialog by remember { mutableStateOf(false) }
     var showTemplateEditorDialog by remember { mutableStateOf(false) }
+    val templateList by PreferenceUtil.templateListStateFlow.collectAsStateWithLifecycle()
+    var selectedTemplateId by TEMPLATE_ID.intState
     val template by
-        remember(showTemplateCreatorDialog, showTemplateSelectionDialog, showTemplateEditorDialog) {
+        remember(selectedTemplateId, showTemplateCreatorDialog, showTemplateEditorDialog) {
             mutableStateOf(PreferenceUtil.getTemplate())
         }
 
@@ -576,13 +582,15 @@ private fun ConfigurePage(
                         onClick = { useFormatSelection = true },
                     )
                 } else {
-                    if (showTemplateSelectionDialog) {
-                        TemplatePickerDialog { showTemplateSelectionDialog = false }
-                    }
                     if (showTemplateCreatorDialog) {
                         CommandTemplateDialog(
                             onDismissRequest = { showTemplateCreatorDialog = false },
-                            confirmationCallback = { scope.launch { TEMPLATE_ID.updateInt(it) } },
+                            confirmationCallback = {
+                                scope.launch {
+                                    selectedTemplateId = it
+                                    TEMPLATE_ID.updateInt(it)
+                                }
+                            },
                         )
                     }
                     if (showTemplateEditorDialog) {
@@ -595,28 +603,30 @@ private fun ConfigurePage(
                         text = stringResource(id = R.string.template_selection),
                         modifier = Modifier,
                     )
-                    LazyRow(modifier = Modifier) {
-                        item {
+                    FlowRow(modifier = Modifier) {
+                        templateList.forEach { item ->
                             ButtonChip(
-                                icon = Icons.Outlined.Code,
-                                label = template.name,
-                                onClick = { showTemplateSelectionDialog = true },
+                                modifier = Modifier.padding(horizontal = 4.dp),
+                                onClick = {
+                                    selectedTemplateId = item.id
+                                    TEMPLATE_ID.updateInt(item.id)
+                                },
+                                label = item.name,
+                                icon =
+                                    if (selectedTemplateId == item.id) Icons.Outlined.Check
+                                    else Icons.Outlined.Code,
                             )
                         }
-                        item {
-                            ButtonChip(
-                                icon = Icons.Outlined.NewLabel,
-                                label = stringResource(id = R.string.new_template),
-                                onClick = { showTemplateCreatorDialog = true },
-                            )
-                        }
-                        item {
-                            ButtonChip(
-                                icon = Icons.Outlined.Edit,
-                                label = stringResource(id = R.string.edit_template, template.name),
-                                onClick = { showTemplateEditorDialog = true },
-                            )
-                        }
+                        ButtonChip(
+                            icon = Icons.Outlined.NewLabel,
+                            label = stringResource(id = R.string.new_template),
+                            onClick = { showTemplateCreatorDialog = true },
+                        )
+                        ButtonChip(
+                            icon = Icons.Outlined.Edit,
+                            label = stringResource(id = R.string.edit_template, template.name),
+                            onClick = { showTemplateEditorDialog = true },
+                        )
                     }
                 }
             }

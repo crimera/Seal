@@ -1,7 +1,10 @@
 package com.junkfood.seal.ui.page.settings.general
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -87,6 +90,7 @@ import com.junkfood.seal.util.DEBUG
 import com.junkfood.seal.util.DISABLE_PREVIEW
 import com.junkfood.seal.util.DOWNLOAD_ARCHIVE
 import com.junkfood.seal.util.FileUtil.getArchiveFile
+import com.junkfood.seal.util.LIVE_UPDATES
 import com.junkfood.seal.util.NOTIFICATION
 import com.junkfood.seal.util.NotificationUtil
 import com.junkfood.seal.util.PLAYLIST
@@ -254,6 +258,45 @@ fun GeneralDownloadPreferences(onNavigateBack: () -> Unit, navigateToTemplate: (
                                 if (downloadNotification) NotificationUtil.cancelAllNotifications()
                                 downloadNotification = !downloadNotification
                                 PreferenceUtil.updateValue(NOTIFICATION, downloadNotification)
+                            }
+                        },
+                    )
+                }
+
+                item {
+                    val isLiveUpdateSupported = NotificationUtil.areLiveUpdatesSupported()
+                    var liveUpdatesEnabled by remember {
+                        mutableStateOf(LIVE_UPDATES.getBoolean())
+                    }
+                    PreferenceSwitchWithDivider(
+                        title = stringResource(id = R.string.live_updates),
+                        description =
+                            when {
+                                !isLiveUpdateSupported ->
+                                    stringResource(id = R.string.live_updates_unsupported_desc)
+
+                                !NotificationUtil.canPostPromotedNotifications() ->
+                                    stringResource(id = R.string.live_updates_blocked_desc)
+
+                                else -> stringResource(id = R.string.live_updates_desc)
+                            },
+                        icon = Icons.Outlined.NotificationsActive,
+                        enabled = isLiveUpdateSupported && downloadNotification,
+                        isChecked = isLiveUpdateSupported && liveUpdatesEnabled,
+                        onChecked = {
+                            liveUpdatesEnabled = !liveUpdatesEnabled
+                            PreferenceUtil.updateValue(LIVE_UPDATES, liveUpdatesEnabled)
+                        },
+                        onClick = {
+                            if (Build.VERSION.SDK_INT >= 36) {
+                                runCatching {
+                                    context.startActivity(
+                                        Intent(Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS)
+                                            .setData(
+                                                Uri.fromParts("package", context.packageName, null)
+                                            )
+                                    )
+                                }
                             }
                         },
                     )

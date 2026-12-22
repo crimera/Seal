@@ -9,6 +9,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,6 +24,7 @@ import androidx.compose.material.ModalBottomSheetValue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AudioFile
 import androidx.compose.material.icons.outlined.Cancel
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.DownloadDone
@@ -297,29 +300,35 @@ fun DownloadSettingDialog(
             ) { type ->
                 when (type) {
                     DownloadType.Command -> {
-                        LazyRow(modifier = Modifier) {
-                            item {
+                        val templateList by
+                            PreferenceUtil.templateListStateFlow.collectAsStateWithLifecycle()
+                        var selectedId by TEMPLATE_ID.intState
+
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(modifier = Modifier) {
+                            templateList.forEach { item ->
                                 ButtonChip(
-                                    icon = Icons.Outlined.Code,
-                                    label = template.name,
-                                    onClick = { showTemplateSelectionDialog = true },
+                                    modifier = Modifier.padding(horizontal = 4.dp),
+                                    onClick = {
+                                        selectedId = item.id
+                                        TEMPLATE_ID.updateInt(item.id)
+                                    },
+                                    label = item.name,
+                                    icon =
+                                        if (selectedId == item.id) Icons.Outlined.Check
+                                        else Icons.Outlined.Code,
                                 )
                             }
-                            item {
-                                ButtonChip(
-                                    icon = Icons.Outlined.NewLabel,
-                                    label = stringResource(id = R.string.new_template),
-                                    onClick = { showTemplateCreatorDialog = true },
-                                )
-                            }
-                            item {
-                                ButtonChip(
-                                    icon = Icons.Outlined.Edit,
-                                    label =
-                                        stringResource(id = R.string.edit_template, template.name),
-                                    onClick = { showTemplateEditorDialog = true },
-                                )
-                            }
+                            ButtonChip(
+                                icon = Icons.Outlined.NewLabel,
+                                label = stringResource(id = R.string.new_template),
+                                onClick = { showTemplateCreatorDialog = true },
+                            )
+                            ButtonChip(
+                                icon = Icons.Outlined.Edit,
+                                label = stringResource(id = R.string.edit_template, template.name),
+                                onClick = { showTemplateEditorDialog = true },
+                            )
                         }
                     }
 

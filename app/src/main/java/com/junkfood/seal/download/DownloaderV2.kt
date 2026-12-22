@@ -290,7 +290,7 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                         videoInfo = info,
                         taskId = id,
                         downloadPreferences = preferences,
-                        progressCallback = { progressPercentage, _, text ->
+                        progressCallback = { progressPercentage, etaSeconds, text ->
                             val progress = progressPercentage / 100f
                             when (val preState = downloadState) {
                                 is Running -> {
@@ -302,6 +302,7 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                                         text = text,
                                         title = viewState.title,
                                         taskId = id,
+                                        etaSeconds = etaSeconds,
                                     )
                                 }
                                 else -> {}
@@ -404,7 +405,7 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
             .launch {
                 DownloadUtil.executeCustomCommandTask(url, id, template, preferences) {
                         progressPercentage,
-                        _,
+                        etaSeconds,
                         text ->
                         val progress = progressPercentage / 100f
                         when (val preState = downloadState) {
@@ -418,6 +419,7 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                                     templateName = template.name,
                                     taskUrl = url,
                                     text = text,
+                                    etaSeconds = etaSeconds,
                                 )
                             }
                             else -> {}

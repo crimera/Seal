@@ -117,6 +117,10 @@
     <string name="show_more_actions">Show more actions</string>
     <string name="download_notification">Download notification</string>
     <string name="download_notification_desc">"Notify of downloaded files and progress"</string>
+    <string name="live_updates">Live updates</string>
+    <string name="live_updates_desc">Show download progress on the lock screen and in the status bar</string>
+    <string name="live_updates_unsupported_desc">Requires Android 16 or later</string>
+    <string name="live_updates_blocked_desc">Promoted notifications are disabled for Seal in system settings</string>
     <string name="fetching_playlist_info">Fetching playlist info…</string>
     <string name="download_range_selection">Playlist selection</string>
     <string name="download_range_desc">"Specify the range of videos to download from the playlist \"%3$s\" (from %1$d to %2$d)."</string>
